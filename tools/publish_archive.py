@@ -81,7 +81,7 @@ STAGES = ['Idea', 'Proposal', 'Approval', 'Making', 'Presentation', 'Reception',
 items = load('pitems')
 projects = []
 for p in load('projects'):
-    if p.get('status') != 'Completed' or not p.get('web'): continue
+    if not p.get('web'): continue  # artist-approved ("Show on baaskaraa.com") gates publication, not stage — decided 28 Dec 2026
     its = []
     for i in sorted((x for x in items if x.get('pid') == p['pid'] and x.get('access') == 'public'), key=lambda x: (x.get('stage') or 9, x['no'])):
         imgs = []
@@ -94,6 +94,7 @@ for p in load('projects'):
     projects.append({k: v for k, v in {
         'pid': p['pid'], 'title': p.get('title', ''), 'subtitle': p.get('subtitle', ''), 'type': p.get('type', ''),
         'start': p.get('start', ''), 'end': p.get('end', ''), 'partners': p.get('partners', ''),
+        'status': p.get('status', '') if p.get('status') != 'Completed' else '',  # label only for a non-Completed stage — decided 28 Dec 2026
         'role': p.get('role', ''), 'summary': p.get('summary', ''),
         'cover': next((im['id'] for it in its for im in it.get('images', []) if it.get('key')), next((im['id'] for it in its for im in it.get('images', [])), None)),
         'items': its}.items() if v not in ('', None)})

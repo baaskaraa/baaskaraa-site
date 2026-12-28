@@ -458,7 +458,7 @@ var ARCHIVE = (function () {
     if (!p) return projects();
     var h = '<div class="av-proj"><button type="button" class="btn-line av-back" data-av="proj:">← ALL PROJECTS</button>' +
       '<div class="av-no">' + esc(p.pid) + '</div><h4>' + esc(p.title) + '</h4>' + (p.subtitle ? '<p class="sub">' + esc(p.subtitle) + '</p>' : '') +
-      '<dl class="av-facts">' + [['Type', p.type], ['Dates', [ym(p.start), ym(p.end)].filter(function (v, i, a) { return v && a.indexOf(v) === i; }).join(' – ')], ['With', p.partners], ['Role', p.role]].filter(function (r) { return r[1]; }).map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>' +
+      '<dl class="av-facts">' + [['Status', p.status], ['Type', p.type], ['Dates', [ym(p.start), ym(p.end)].filter(function (v, i, a) { return v && a.indexOf(v) === i; }).join(' – ')], ['With', p.partners], ['Role', p.role]].filter(function (r) { return r[1]; }).map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>' +
       (p.summary ? '<p class="av-sum">' + esc(p.summary) + '</p>' : '');
     var stages = {};
     (p.items || []).forEach(function (it) { (stages[it.stage] = stages[it.stage] || []).push(it); });
