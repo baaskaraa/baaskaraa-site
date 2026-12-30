@@ -670,6 +670,61 @@ and those who hunger only for success.</p>
 </div>
 </section>
 
+<!-- NEXT · already drawn, not yet built -->
+<section id="next" style="background: #1A1A1D; color: #F5F5F0; padding: 120px 24px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px">
+<div class="lbl" style="color: #D4AF37">Next</div>
+<sc-if value="{{showNextGate}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 520px">
+<h2 style="margin: 0; font-weight: 600; font-size: clamp(28px, 4vw, 40px)">Already drawn. Not yet built.</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.7; color: #CFCFC8">What's planned next is shared one to one, with people who want to help bring it into the world. If you have the word, enter it below.</p>
+<form onSubmit="{{unlockNext}}" style="display: flex; flex-wrap: wrap; gap: 8px"><label for="nextpass" style="position: absolute; left: -9999px">Word</label><input id="nextpass" type="password" placeholder="the word" style="flex: 1 1 160px; min-height: 46px; padding: 0 14px; border: 1px solid #4A4A4A; background: #0B0B0D; color: #F5F5F0; font-family: inherit; font-size: 15px"><button type="submit" class="btn-gold" style="min-height: 46px">ENTER</button></form>
+<sc-if value="{{nextGateErr}}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; color: #D88">That's not it. Ask for the word directly.</div></sc-if>
+<div style="font-size: 13px; color: #A8A8A0">Or simply <a href="mailto:studio@baaskaraa.com?subject=Next" style="color: #D4AF37">start a conversation</a>.</div>
+</div>
+</sc-if>
+<sc-if value="{{showNext}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px">
+<h2 style="margin: 0; font-weight: 600; font-size: clamp(32px, 4vw, 48px)">Already drawn. Not yet built.</h2>
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 520px">
+<p style="margin: 0; font-size: 15px; line-height: 1.7; color: #CFCFC8">Each work begins as a verse, a poem or a sketch, and is planned in full. The plans are shared one to one, with people who want to help bring them into the world.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px"><a class="btn-gold" href="mailto:studio@baaskaraa.com?subject=Next">START A CONVERSATION</a><span style="font-size: 13px; color: #A8A8A0">Or introduce someone who should see these.</span></div>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; background: #24242A; border: 1px solid #34333A">
+<div style="aspect-ratio: 4 / 5; background: #0E0E10; display: flex; align-items: center; justify-content: center; padding: 20px; text-align: center; font-size: 13px; letter-spacing: 1px; color: #6A6A64">Image pending</div>
+<div style="padding: 22px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+<div style="font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #D4AF37; font-weight: 600">No. 01 · drawn 2020</div>
+<div style="font-size: 24px; font-weight: 600">Vinayagar Agaval</div>
+<div style="font-size: 15px; color: #D4AF37">விநாயகர் அகவல் · after Avvaiyar</div>
+<p style="margin: 4px 0 0; font-size: 15px; line-height: 1.7; color: #CFCFC8">A Tamil verse about the inward path, to be made in ten forms: painting, a two-metre sculpture, an immersive space.</p>
+<div style="margin-top: auto; padding-top: 14px"><span style="font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #A8A8A0">Drawing complete</span></div>
+</div></div>
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; background: #24242A; border: 1px solid #34333A">
+<div style="aspect-ratio: 4 / 5; background: #0E0E10; display: flex; align-items: center; justify-content: center; overflow: hidden"><img src="/_blob/e2279d01771cef4e7aa49d6d1d9ae8ea" alt="Sinegam Theerndha Kaadhal" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block"></div>
+<div style="padding: 22px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+<div style="font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #D4AF37; font-weight: 600">No. 02 · begun 2014</div>
+<div style="font-size: 24px; font-weight: 600">Sinegam Theerndha Kaadhal</div>
+<div style="font-size: 15px; color: #D4AF37">சினேகம் தீர்ந்த காதல் · after Suguna Baskar</div>
+<p style="margin: 4px 0 0; font-size: 15px; line-height: 1.7; color: #CFCFC8">Her prize-winning poem, his sculpture: a figure on a phone, touching only its own reflection.</p>
+<div style="margin-top: auto; padding-top: 14px"><span style="font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #A8A8A0">Render and painting complete</span></div>
+</div></div>
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; background: #24242A; border: 1px solid #34333A">
+<div style="aspect-ratio: 4 / 5; overflow: hidden"><img src="/_blob/5a0b499c1d9551cfff90d76cb3f476ed" alt="baaskaraa painting beneath a great banyan beside the village temple, 2023" style="width: 100%; height: 100%; object-fit: cover; object-position: 38% center; display: block"></div>
+<div style="padding: 22px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+<div style="font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #D4AF37; font-weight: 600">No. 03 · first painted 1996</div>
+<div style="font-size: 24px; font-weight: 600">Banyan: After Thirty Years</div>
+<div style="font-size: 15px; color: #D4AF37">ஆலம் · the tree that keeps returning</div>
+<p style="margin: 4px 0 0; font-size: 15px; line-height: 1.7; color: #CFCFC8">Painted at Adyar in 1996. Painted again in his own village in 2023. The return has begun.</p>
+<div style="margin-top: auto; padding-top: 14px"><span style="font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #A8A8A0">Village recce, 2023 · proposal in progress</span></div>
+</div></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; border-top: 1px solid #34333A; padding-top: 24px"><a class="btn-line" href="mailto:studio@baaskaraa.com?subject=Next">START A CONVERSATION</a><span style="font-size: 13px; color: #A8A8A0">Every collaboration begins with a hello.</span></div>
+</sc-if>
+</div>
+</section>
+
 <!-- LIVE · the digital studio -->
 <section id="live" style="background: #0B0B0D; color: #F5F5F0; padding: 120px 24px">
 <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 72px">
@@ -836,10 +891,11 @@ and those who hunger only for success.</p>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":9600}}'>
+var NEXT_WORD = 'changeme'; // soft gate only (client-side, visible in source) — Baskar: replace with the real word before this is relied on
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { navGo: false, hLbl: '', intro: 'on', introDraw: false, markSeen: false, markRev: false, egIdx: { collect: 0, patron: 0, commission: 0, visit: 0 }, egPlay: { collect: true, patron: false, commission: false, visit: false }, egOpen: '', rcIdx: { artist: 0, india: 0, usa: 0, sg: 0 }, rcPlay: { artist: true, india: false, usa: false, sg: false }, awIdx: { art: 0, digital: 0, lit: 0 }, awPlay: { art: true, digital: false, lit: false }, awCh: '', awFilter: 'All', awOpen: -1, awLimit: 8, active: 'top', sub: '', archTab: 'chronology', joined: false, filter: 'All', open: -1, chapter: 'Art', record: false, story: false, limit: 8, slide: 0, teachers: false, nowMore: false, digiMore: false, litMore: false, menu: false, navHidden: false, hero: 0, tick: 0, lineDone: false, lineMsg: 'Touch the paper and draw.', copied: false };
+    this.state = { navGo: false, hLbl: '', intro: 'on', introDraw: false, markSeen: false, markRev: false, egIdx: { collect: 0, patron: 0, commission: 0, visit: 0 }, egPlay: { collect: true, patron: false, commission: false, visit: false }, egOpen: '', rcIdx: { artist: 0, india: 0, usa: 0, sg: 0 }, rcPlay: { artist: true, india: false, usa: false, sg: false }, awIdx: { art: 0, digital: 0, lit: 0 }, awPlay: { art: true, digital: false, lit: false }, awCh: '', awFilter: 'All', awOpen: -1, awLimit: 8, active: 'top', sub: '', archTab: 'chronology', joined: false, filter: 'All', open: -1, chapter: 'Art', record: false, story: false, limit: 8, slide: 0, teachers: false, nowMore: false, digiMore: false, litMore: false, menu: false, navHidden: false, hero: 0, tick: 0, lineDone: false, lineMsg: 'Touch the paper and draw.', copied: false, nextUnlocked: false, nextErr: false };
     this.onScroll = this.onScroll.bind(this);
   }
   componentDidMount() {
@@ -899,7 +955,7 @@ class Component extends DCLogic {
   }
   onScroll() {
     if (!this.state.markSeen) { var bm = document.getElementById('bmark'); if (bm && bm.getBoundingClientRect().top < window.innerHeight * 0.7) this.setState({ markSeen: true }); }
-    var ids = ['top', 'journal', 'artist', 'works', 'statement', 'agam', 'puram', 'archive', 'engage', 'live'];
+    var ids = ['top', 'journal', 'artist', 'works', 'statement', 'agam', 'puram', 'archive', 'engage', 'next', 'live'];
     var current = 'top';
     for (var i = 0; i < ids.length; i++) {
       var el = document.getElementById(ids[i]);
@@ -1175,7 +1231,7 @@ class Component extends DCLogic {
     var SL = [['/_blob/ae95672147c0f5818844b10ae777168f', '01', 'The Word'], ['/_blob/9e51cd938c38fbd3a365c6ef805944fc', '02', 'The Line'], ['/_blob/5c7eb60a8b452d6d8fa31665b442ed1a', '03', 'The Image'], ['/_blob/f7eb850711d99f547fb0ea625f2eec21', '04', 'The Object'], ['/_blob/2e9d2dc2de2024752177dc5d5147f45c', '05', 'The Space'], ['/_blob/f25ebe2c6a4b228acd86fedbfe720504', '06', 'The Experience'], ['/_blob/819580e6194d00d0595dd7b19a79a4ed', '07', 'Digital / VR']];
     var cur = this.state.slide;
     var slides = SL.map(function (x, i) { return { src: x[0], alt: 'Vinayagar Agaval, ' + x[2], op: i === cur ? '1' : '0', dot: i === cur ? '#D4AF37' : 'transparent', thumbOp: i === cur ? '1' : '0.55', pick: function () { self.goSlide(i); } }; });
-    var navDefs = [['journal', 'Now'], ['artist', 'The Artist'], ['works', 'Artworks'], ['statement', 'Awaken'], ['archive', 'Archive'], ['engage', 'Engage']];
+    var navDefs = [['journal', 'Now'], ['artist', 'The Artist'], ['works', 'Artworks'], ['statement', 'Awaken'], ['archive', 'Archive'], ['engage', 'Engage'], ['next', 'Next']];
     var ch = this.state.chapter;
     var all = this.works().filter(function (w) { return ch === 'Digital' ? w.cat === 'Digital' : w.cat !== 'Digital'; });
     var shown = ch === 'Art' && this.state.filter !== 'All' ? all.filter(function (w) { return self.state.filter === 'Available' ? /^(Available|Reserved|Sold)$/.test(w.status) : w.cat === self.state.filter; }) : all;
@@ -1378,7 +1434,14 @@ class Component extends DCLogic {
         { title: 'Commission', line: 'By enquiry', body: 'Painting, sculpture, and work for architecture and public space.', cta: 'Enquire' }
       ],
       joinLabel: this.state.joined ? 'THANK YOU' : 'JOIN',
-      join: function (e) { if (e && e.preventDefault) e.preventDefault(); self.setState({ joined: true }); }
+      join: function (e) { if (e && e.preventDefault) e.preventDefault(); self.setState({ joined: true }); },
+      showNext: this.state.nextUnlocked, showNextGate: !this.state.nextUnlocked, nextGateErr: this.state.nextErr,
+      unlockNext: function (e) {
+        if (e && e.preventDefault) e.preventDefault();
+        var v = ((document.getElementById('nextpass') || {}).value || '').trim().toLowerCase();
+        if (v === NEXT_WORD) { self.setState({ nextUnlocked: true, nextErr: false }); }
+        else { self.setState({ nextErr: true }); }
+      }
     };
   }
 }
