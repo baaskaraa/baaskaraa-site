@@ -73,6 +73,7 @@
     }
   };
 
+  __NAVIGATION__
   __ARCHIVE__
   /* hooks the archive view and the prototype use */
   BK.rerender = function () { schedule(); };
@@ -169,11 +170,40 @@
       }
     });
     if (root) ARCHIVE.mount(root);
+    if (BK.nav) BK.nav.update();
     var hs = mountEl.querySelectorAll('[data-bk-ev]');
     for (var i = 0; i < hs.length; i++) {
       var spec = hs[i].getAttribute('data-bk-ev').split(' ');
       for (var x = 0; x < spec.length; x++) { var p = spec[x].split(':'); hs[i]['on' + p[0]] = handlers[+p[1]]; }
     }
+  }
+
+  /* ---------- baaskaraa navigation context (public journey only) ---------- */
+  var NAV_KEYS = ['story','record','chapter','filter','limit','awCh','awFilter','awLimit','awOpen','open','nowMore','teachers','digiMore','litMore','archTab','egOpen'];
+  function navComponentState() {
+    var out = {}; NAV_KEYS.forEach(function(k){ if(comp && comp.state[k] !== undefined) out[k]=JSON.parse(JSON.stringify(comp.state[k])); }); return out;
+  }
+  function navRestore(s,done) {
+    NAV_KEYS.forEach(function(k){ if(s.component && Object.prototype.hasOwnProperty.call(s.component,k)) comp.state[k]=s.component[k]; });
+    // Restore underlying controls before the archived list / viewer and scroll.
+    comp.state.menu=false; comp.state.navHidden=false;
+    render();
+    ARCHIVE.navRestore(s.archive,done);
+  }
+  function mountNavigation() {
+    BK.nav=createBKNavigation({
+      root:root,mount:mountEl,logo:BASE+'favicon/icon-192.png',
+      publicPaths:['/','/preview','/now','/the-artist','/artworks','/awaken','/archive','/engage','/live','/statement'],
+      getComponentState:navComponentState,getArchiveState:ARCHIVE.navSnapshot,archiveContext:ARCHIVE.navContext,
+      restoreState:navRestore,language:function(){return (comp.state&&comp.state.lang)||document.documentElement.lang||'en';},
+      isIntro:function(){return comp.state.intro==='on';},
+      go:function(which){
+        if(which==='home'){if(page==='home'){try{history.replaceState(history.state,'',location.pathname+location.search+'#top');}catch(e){}window.scrollTo({top:0,behavior:'smooth'});}else location.href=homeUrl;return;}
+        if(which==='top'){window.scrollTo({top:0,behavior:'smooth'});return;}
+        go('journal');
+      }
+    });
+    return BK.nav.restorePending();
   }
 
   /* ---------- links: in-page anchors, home, sub-pages ---------- */
@@ -260,8 +290,9 @@
     comp = new Component({});
     render();
     if (comp.componentDidMount) comp.componentDidMount();
-    if (location.hash.length > 1) setTimeout(arrive, 400);
-    window.addEventListener('hashchange', arrive);
+    var navRestored = mountNavigation();
+    if (!navRestored && location.hash.length > 1) setTimeout(arrive, 400);
+    window.addEventListener('hashchange', function () { if (!BK.nav || !BK.nav.isRestoring()) arrive(); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 })();

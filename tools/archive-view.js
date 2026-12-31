@@ -408,10 +408,11 @@ var ARCHIVE = (function () {
   var PLAIN = { 'in situ': 1, back: 1, signature: 1, document: 1 };
   function openViewer(seq, i) {
     if (viewer) closeViewer(true);
-    viewer = { seq: seq, i: i || 0, mode: 'framed' };
+    viewer = { seq: seq, i: i || 0, mode: 'framed', navReturn: !!(BK.nav && BK.nav.consumeIntent()) };
     var v = document.createElement('div'); v.className = 'av-v'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-modal', 'true');
     R.appendChild(v); viewer.el = v; document.documentElement.style.overflow = 'hidden';
     drawViewer();
+    if (BK.nav) BK.nav.update();
     v.addEventListener('click', function (e) {
       var a = e.target.closest('a[href^="#"]');
       if (a) { closeViewer(true); return; }   /* the site's link router takes it from here */
@@ -451,7 +452,7 @@ var ARCHIVE = (function () {
       (ms.length ? '<div class="vtabs" role="tablist">' + ms.map(function (m) { return '<button type="button" role="tab" data-v="m:' + m[0] + '" aria-selected="' + (m[0] === mode) + '">' + m[1] + '</button>'; }).join('') + '</div>' : '') +
       (c.enquire ? '<a class="vbtn gold" href="mailto:studio@baaskaraa.com?subject=' + encodeURIComponent('[Enquiry] ' + (c.inv ? c.inv + ' · ' : '') + c.title) + '">Enquire</a>' : '') +
       (c.hash && !inArchive && !w ? '<a class="vbtn" href="#' + esc(c.home || c.hash) + '">' + (c.home && /^PR-/.test(c.home) ? 'See the project' : 'Open in the archive') + '</a>' : '') +
-      '<button type="button" class="vbtn" data-v="close">✕ Close</button></div>' +
+      '<button type="button" class="vbtn" data-v="close" aria-label="' + (viewer.navReturn ? 'Back to where I left' : 'Close viewer') + '">' + (viewer.navReturn ? '← Back' : '✕ Close') + '</button></div>' +
       '<div class="vmain">' + main + '</div>' +
       (same.length > 1 && mode === 'framed' ? '<div class="vstrip">' + same.map(function (j) { return '<button type="button" data-v="' + j + '" class="' + (j === viewer.i ? 'on' : '') + '" aria-label="Image ' + (same.indexOf(j) + 1) + '"><img alt="" loading="lazy" src="' + src(s[j].im) + '"></button>'; }).join('') + '</div>' : '') +
       '<div class="vcap"><span class="t">' + esc(c.title) + '</span>' + (meta ? '<span class="m">' + esc(meta) + '</span>' : '') + (mode === 'framed' && c.links && c.links.length ? links(c.links) : '') + '</div></div>' +
@@ -485,11 +486,23 @@ var ARCHIVE = (function () {
   function step(d) { if (!viewer) return; viewer.i = (viewer.i + d + viewer.seq.length) % viewer.seq.length; drawViewer(); }
   function goTo(i) { viewer.i = i; drawViewer(); }
   function closeViewer(keepHash) {
-    if (!viewer) return; closeDetail(); viewer.el.remove(); viewer = null; document.documentElement.style.overflow = '';
-    if (!keepHash) try { if (/^#(BK|PR|DOC)-/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    if (!viewer) return; var navReturn = viewer.navReturn; closeDetail(); viewer.el.remove(); viewer = null; document.documentElement.style.overflow = '';
+    if (!keepHash && navReturn && BK.nav && BK.nav.back()) return;
+    if (!keepHash) try { if (/^#(BK|PR|DOC)-/.test(location.hash)) history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {}
+    if (BK.nav) BK.nav.update();
   }
   window.addEventListener('resize', function () { if (viewer && viewer.mode === 'cert') fitCert(); if (dz.el) dzFit(); });
   document.addEventListener('keydown', function (e) {
+    if (viewer && e.key === 'Tab') {
+      var modal=dz.el||viewer.el;
+      var controls=Array.from(modal.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')).filter(function(n){return n.getClientRects().length;});
+      if(controls.length){
+        var active=R.activeElement||document.activeElement,first=controls[0],last=controls[controls.length-1];
+        if(e.shiftKey&&(active===first||!modal.contains(active))){e.preventDefault();last.focus();}
+        else if(!e.shiftKey&&(active===last||!modal.contains(active))){e.preventDefault();first.focus();}
+      }else e.preventDefault();
+      return;
+    }
     if (dz.el) { if (e.key === 'Escape') closeDetail(); else if (e.key === 'ArrowLeft') dzGo(-1); else if (e.key === 'ArrowRight') dzGo(1); else if (e.key === '+' || e.key === '=') dzZoom(1.5, innerWidth / 2, innerHeight / 2); else if (e.key === '-') dzZoom(1 / 1.5, innerWidth / 2, innerHeight / 2); return; }
     if (!viewer) return; if (e.key === 'Escape') closeViewer(); else if (viewer.mode === 'framed' && e.key === 'ArrowLeft') step(-1); else if (viewer.mode === 'framed' && e.key === 'ArrowRight') step(1);
   });
@@ -725,5 +738,46 @@ function coaShrink(c){if(!c)return;var z=c.style.zoom;c.style.zoom=1;var i=c.que
     el.addEventListener('click', onClick); el.addEventListener('input', onInput); el.addEventListener('change', onChange);
     if (data) draw(); else load();
   }
-  return { mount: mount, load: load, route: route, handles: handles, works: function () { return data ? data.works : null; }, invFor: invFor, openCards: openCards, tab: function () { return st.tab; }, visible: visible };
+  /* Navigation adapter: copy only display state, never private records or form contents. */
+  function navSnapshot() {
+    var state={}; ['tab','q','cat','dec','shown','proj','kind','dkind','flash'].forEach(function(k){state[k]=st[k];});
+    if(!viewer)return {state:state,viewer:null};
+    var c=viewer.seq[viewer.i], id=c.hash||c.inv||null;
+    var ordinal=id?viewer.seq.slice(0,viewer.i).filter(function(x){return (x.hash||x.inv)===id;}).length:0;
+    return {state:state,viewer:id?{id:id,ordinal:ordinal,mode:viewer.mode}:null};
+  }
+  function navContext(){
+    var tab=(TABS.filter(function(x){return x[0]===st.tab;})[0]||[])[1]||'Chronology';
+    var p=st.proj&&find(st.proj),c=viewer&&viewer.seq[viewer.i];
+    return {tab:tab,project:p&&p.label||'',viewer:!!viewer,title:c&&c.title||''};
+  }
+  function navRestore(snapshot,done) {
+    if(viewer)closeViewer(true);
+    if(!snapshot){done();return;}
+    var s=snapshot.state||{};
+    var keys=['tab','q','cat','dec','shown','proj','kind','dkind','flash'];
+    keys.forEach(function(k){if(Object.prototype.hasOwnProperty.call(s,k))st[k]=s[k];});
+    if(!HEAD[st.tab])st.tab='chronology';
+    if(BK.onArchive)BK.onArchive(st.tab);
+    var completed=false,timer;
+    function finish() {
+      if(completed)return;completed=true;clearTimeout(timer);
+      if(data){
+        draw();
+        var v=snapshot.viewer;
+        if(v&&find(v.id)){
+          var opener=/^BK-/.test(v.id)?openWork:/^DOC-/.test(v.id)?openDoc:/^PR-\d{4}-\d{2}-\d{3}$/.test(v.id)?openItem:null;
+          if(opener&&opener(v.id)&&viewer){
+            var found=[];viewer.seq.forEach(function(x,i){if((x.hash||x.inv)===v.id)found.push(i);});
+            if(found.length)viewer.i=found[Math.min(v.ordinal||0,found.length-1)];
+            if(['framed','cert','info'].indexOf(v.mode)>=0)viewer.mode=v.mode;
+            viewer.navReturn=!!(BK.nav&&BK.nav.canBack());drawViewer();
+          }
+        }
+      }
+      done();
+    }
+    if(data)finish();else {timer=setTimeout(finish,8000);load(finish);}
+  }
+  return { mount: mount, load: load, route: route, handles: handles, works: function () { return data ? data.works : null; }, invFor: invFor, openCards: openCards, tab: function () { return st.tab; }, visible: visible, navSnapshot:navSnapshot, navContext:navContext, navRestore:navRestore };
 })();
