@@ -1211,8 +1211,8 @@ class Component extends DCLogic {
   renderVals() {
     var self = this;
     var heroMobile = this.state.heroMobile;
-    var heroVideoSrc = heroMobile ? '/_blob/8cec344d90f155a10c91eef45edecb7a' : '/_blob/2d6395669b291c2a968e0703633051f6';
-    var heroPosterSrc = heroMobile ? '/_blob/34e4a97f467453aaaf2a732a91780e09' : '/_blob/a2f08bfe6cf2e7e3fbb2e33aa3df466a';
+    var heroVideoSrc = heroMobile ? '/_blob/17d7f9bad3486730d71d577d079e87fc' : '/_blob/a38504445724083f1a6f1e817c331292';
+    var heroPosterSrc = heroMobile ? '/_blob/ce627d031c5749f59019d192a9e63325' : '/_blob/18f4a9de3902e93b1cc0d318dcf9f310';
     var now = Date.now(), dd = new Date(now), live = false, target = 0;
     for (var q = -1; q < 8; q++) { var cand = Date.UTC(dd.getUTCFullYear(), dd.getUTCMonth(), dd.getUTCDate() + q, 12, 0, 0); if (new Date(cand).getUTCDay() !== 6) continue; if (now >= cand && now < cand + 5400000) { live = true; target = cand; break; } if (cand > now) { target = cand; break; } }
     var left = Math.max(0, target - now), dys = Math.floor(left / 86400000), hrs = Math.floor(left % 86400000 / 3600000), mins = Math.floor(left % 3600000 / 60000);
