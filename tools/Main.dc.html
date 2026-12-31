@@ -100,9 +100,10 @@ a:hover .nm-draw,a:focus-visible .nm-draw,a:active .nm-draw{animation:nmdraw 1.8
 #journal .rs-feature{display:grid;grid-template-columns:1.52fr 1fr;align-items:stretch;gap:24px}
 #journal .rs-film{display:flex;flex-direction:column;background:var(--rs-panel);border:1px solid var(--rs-line);min-width:0}
 #journal .rs-video-wrap{position:relative;background:#050505;aspect-ratio:16/9;overflow:hidden}
-#journal .rs-video-wrap img{width:100%;height:100%;object-fit:cover;opacity:.55}
-#journal .rs-video-soon{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#F5F5F0;font-size:12px;letter-spacing:2px;text-transform:uppercase}
-#journal .rs-play-dim{width:64px;height:64px;border-radius:50%;border:1px solid rgba(245,245,240,.5);display:flex;align-items:center;justify-content:center;font-size:20px;color:rgba(245,245,240,.7)}
+#journal .rs-play-trigger{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;display:block}
+#journal .rs-play-trigger img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .2s}
+#journal .rs-play-trigger:hover img{opacity:.8}
+#journal .rs-play-dim{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;border:1px solid rgba(245,245,240,.6);background:rgba(10,10,12,.35);display:flex;align-items:center;justify-content:center;font-size:20px;color:#F5F5F0;padding:0 0 0 4px;box-sizing:border-box}
 #journal .rs-film-copy,#journal .rs-study-copy{padding:22px 24px;display:flex;flex-direction:column;align-items:flex-start;gap:9px;flex:1}
 #journal .rs-film h3,#journal .rs-study h3{font-size:clamp(25px,2.8vw,36px);font-weight:500;line-height:1.2;letter-spacing:-.025em;margin:0}
 #journal .rs-film-copy p{font-size:15px;color:var(--rs-muted);margin:0}
@@ -229,8 +230,15 @@ a:hover .nm-draw,a:focus-visible .nm-draw,a:active .nm-draw{animation:nmdraw 1.8
 <div class="rs-feature">
 <article class="rs-film">
 <div class="rs-video-wrap">
+<sc-if value="{{chapterPlaying}}" hint-placeholder-val="{{ false }}">
+<iframe src="https://www.youtube-nocookie.com/embed/gY-xv9iJkVY?autoplay=1&rel=0" title="RESONANCE — Chapter 01: The Encounter" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+</sc-if>
+<sc-if value="{{chapterNotPlaying}}" hint-placeholder-val="{{ true }}">
+<button type="button" class="rs-play-trigger" aria-label="Play RESONANCE Chapter 01 — The Encounter" onClick="{{playChapter}}">
 <img src="/_blob/14a61376aa036b8d4400be40e08f0873" alt="RESONANCE Chapter 01 — The Encounter, opening frame" style="width: 100%; height: 100%; object-fit: cover; display: block">
-<div class="rs-video-soon" aria-hidden="true"><span class="rs-play-dim">▶</span><span>Publishing shortly</span></div>
+<span class="rs-play-dim" aria-hidden="true">▶</span>
+</button>
+</sc-if>
 </div>
 <div class="rs-film-copy">
 <div class="rs-label">Chapter 01 · 48 seconds</div>
@@ -978,7 +986,7 @@ var NEXT_WORD = 'changeme'; // soft gate only (client-side, visible in source) �
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { navGo: false, hLbl: '', intro: 'on', introDraw: false, markSeen: false, markRev: false, egIdx: { collect: 0, patron: 0, commission: 0, visit: 0 }, egPlay: { collect: true, patron: false, commission: false, visit: false }, egOpen: '', rcIdx: { artist: 0, india: 0, usa: 0, sg: 0 }, rcPlay: { artist: true, india: false, usa: false, sg: false }, awIdx: { art: 0, digital: 0, lit: 0 }, awPlay: { art: true, digital: false, lit: false }, awCh: '', awFilter: 'All', awOpen: -1, awLimit: 8, active: 'top', sub: '', archTab: 'chronology', joined: false, filter: 'All', open: -1, chapter: 'Art', record: false, story: false, limit: 8, slide: 0, teachers: false, nowMore: false, digiMore: false, litMore: false, menu: false, navHidden: false, heroPaused: !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches), heroMobile: !!(window.matchMedia && window.matchMedia('(max-width: 680px)').matches), heroPlaying: false, tick: 0, lineDone: false, lineMsg: 'Touch the paper and draw.', copied: false, nextUnlocked: false, nextErr: false, studyOpen: false, shareMsg: '' };
+    this.state = { navGo: false, hLbl: '', intro: 'on', introDraw: false, markSeen: false, markRev: false, egIdx: { collect: 0, patron: 0, commission: 0, visit: 0 }, egPlay: { collect: true, patron: false, commission: false, visit: false }, egOpen: '', rcIdx: { artist: 0, india: 0, usa: 0, sg: 0 }, rcPlay: { artist: true, india: false, usa: false, sg: false }, awIdx: { art: 0, digital: 0, lit: 0 }, awPlay: { art: true, digital: false, lit: false }, awCh: '', awFilter: 'All', awOpen: -1, awLimit: 8, active: 'top', sub: '', archTab: 'chronology', joined: false, filter: 'All', open: -1, chapter: 'Art', record: false, story: false, limit: 8, slide: 0, teachers: false, nowMore: false, digiMore: false, litMore: false, menu: false, navHidden: false, heroPaused: !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches), heroMobile: !!(window.matchMedia && window.matchMedia('(max-width: 680px)').matches), heroPlaying: false, tick: 0, lineDone: false, lineMsg: 'Touch the paper and draw.', copied: false, nextUnlocked: false, nextErr: false, studyOpen: false, shareMsg: '', chapterPlaying: false };
     this.onScroll = this.onScroll.bind(this);
   }
   componentDidMount() {
@@ -1450,6 +1458,9 @@ class Component extends DCLogic {
       watchReel: function () { self.setState({ record: true }); setTimeout(function () { var el = document.getElementById('cna-reel'); if (el) { el.scrollIntoView({ block: 'center' }); var v = el.querySelector('video'); if (v) { try { v.play(); } catch (e) {} } } }, 60); },
       nowMoreLabel: this.state.nowMore ? 'READ LESS' : 'READ MORE',
       toggleNowMore: function () { self.setState({ nowMore: !self.state.nowMore }); },
+      chapterPlaying: this.state.chapterPlaying,
+      chapterNotPlaying: !this.state.chapterPlaying,
+      playChapter: function () { self.setState({ chapterPlaying: true }); },
       studyOpen: this.state.studyOpen,
       openStudy: function (e) { self._studyOpener = e && e.currentTarget; self.setState({ studyOpen: true }); },
       closeStudy: function () { self.setState({ studyOpen: false }); setTimeout(function () { self._studyOpener && self._studyOpener.focus && self._studyOpener.focus(); }, 0); },
